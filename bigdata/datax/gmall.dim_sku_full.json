@@ -1,0 +1,117 @@
+{
+    "job": {
+        "content": [
+            {
+                "writer": {
+                    "parameter": {
+                        "username": "root",
+                        "writeMode": "replace",
+                        "connection": [
+                            {
+                                "table": [
+                                    "dim_sku_full"
+                                ],
+                                "jdbcUrl": "jdbc:mysql://${mysql_host}:3306/gmall?useUnicode=true&characterEncoding=utf-8"
+                            }
+                        ],
+                        "password": "${mysql_password}",
+                        "column": [
+                            "*"
+                        ]
+                    },
+                    "name": "mysqlwriter"
+                },
+                "reader": {
+                    "parameter": {
+                        "nullFormat": "\\N",
+                        "encoding": "UTF-8",
+                        "column": [
+                            {
+                                "type":"string",
+                                "index": 0
+                            },
+                            {
+                                "type":"decimal",
+                                "index": 1
+                            },
+                            {
+                                "type":"string",
+                                "index": 2
+                            },
+                            {
+                                "type":"string",
+                                "index": 3
+                            },
+                            {
+                                "type":"decimal",
+                                "index": 4
+                            },
+                            {
+                                "type":"boolean",
+                                "index": 5
+                            },
+                            {
+                                "type":"string",
+                                "index": 6
+                            },
+                            {
+                                "type":"string",
+                                "index": 7
+                            },
+                            {
+                                "type":"string",
+                                "index": 8
+                            },
+                            {
+                                "type":"string",
+                                "index": 9
+                            },
+                            {
+                                "type":"string",
+                                "index": 10
+                            },
+                            {
+                                "type":"string",
+                                "index": 11
+                            },
+                            {
+                                "type":"string",
+                                "index": 12
+                            },
+                            {
+                                "type":"string",
+                                "index": 13
+                            },
+                            {
+                                "type":"string",
+                                "index": 14
+                            },
+                            {
+                                "type":"string",
+                                "index": 15
+                            },
+                            {
+                                "type":"string",
+                                "index": 18
+                            }
+                        ],
+                        "fieldDelimiter": "\t",
+                        "fileType": "orc",
+                        "path": "${exportdir}",
+                        "defaultFS": "hdfs://hadoop101:8020"
+                    },
+                    "name": "hdfsreader"
+                }
+            }
+        ],
+        "setting": {
+            "speed": {
+                "channel": 3
+            },
+            "errorLimit": {
+                "record": 40,
+                "percentage": 0.02
+            }
+        }
+    }
+}

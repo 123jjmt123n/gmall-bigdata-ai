@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+res.txt
+.idea/
+.vscode/

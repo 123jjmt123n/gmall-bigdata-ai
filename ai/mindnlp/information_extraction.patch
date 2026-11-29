@@ -1,0 +1,31 @@
+diff --git a/mindnlp/workflow/works/information_extraction.py b/mindnlp/workflow/works/information_extraction.py
+index 62669af..51ebb8a 100644
+--- a/mindnlp/workflow/works/information_extraction.py
++++ b/mindnlp/workflow/works/information_extraction.py
+@@ -427,6 +427,7 @@ class UIEWork(Work):
+         Join the short results automatically and generate
+         the final results to match with the user inputs.
+         """
++        print(short_results)
+         concat_results = []
+         is_cls_task = False
+         for short_result in short_results:
+@@ -446,12 +447,12 @@ class UIEWork(Work):
+                 for v in vs:
+                     if len(short_results[v]) == 0:
+                         continue
+-                    for text in short_results[v][0]:
+-                        if text not in cls_options:
+-                            cls_options[text] = [1, short_results[v][0]["probability"]]
+-                        else:
+-                            cls_options[text][0] += 1
+-                            cls_options[text][1] += short_results[v][0]["probability"]
++                    text = short_results[v][0]['text']
++                    if text not in cls_options:
++                        cls_options[text] = [1, short_results[v][0]["probability"]]
++                    else:
++                        cls_options[text][0] += 1
++                        cls_options[text][1] += short_results[v][0]["probability"]
+                 if len(cls_options) != 0:
+                     cls_res, cls_info = max(cls_options.items(), key=lambda x: x[1])
+                     concat_results.append(
